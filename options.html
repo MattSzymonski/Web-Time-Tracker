@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Web Time Tracker — Options</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+            margin: 0; 
+            min-width: 320px; 
+            background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%);
+            color: #e0e0e0; 
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        .header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #404040;
+        }
+
+        h1 { 
+            font-size: 28px; 
+            margin: 0; 
+            font-weight: 600;
+            color: #ffffff;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-size: 22px;
+            font-weight: 600;
+            margin: 32px 0 16px 0;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0px 0 12px 0;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .section {
+            margin-bottom: 52px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 8px;
+            justify-content: space-between;
+        }
+
+        .controls-right {
+            display: flex;
+            gap: 8px;
+        }
+
+        label {
+            font-weight: 500;
+            color: #e0e0e0;
+            font-size: 13px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            padding: 10px 12px;
+            border: 1px solid #404040;
+            border-radius: 6px;
+            font-size: 14px;
+            background: rgba(255,255,255,0.03);
+            color: #e0e0e0;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #727272;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+        }
+
+        button {
+            padding: 10px 16px;
+            background: rgba(255,255,255,0.08);
+            color: #ffffff;
+            border: 1px solid #404040;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        button:hover {
+            background: rgba(255,255,255,0.12);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        button.danger {
+            background: #ac1b1b;
+            border-color: #aa2222;
+        }
+
+        button.danger:hover {
+            background: #c52525;
+        }
+
+        .info-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .info-text {
+            color: #ffffff; 
+            font-size: 14px;
+            margin: 8px 0;
+        }
+
+        .entry-count {
+            font-size: 14px;
+            color: #999;
+        }
+
+        .table-wrapper {
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .table-header {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px 8px 0 0;
+            margin: 0;
+        }
+
+        .table-container {
+            max-height: 400px;
+            overflow-y: auto;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .table-container table {
+            margin: 0;
+            width: 100%;
+            border-collapse: collapse;
+            background: transparent;
+        }
+
+        th { 
+            font-size: 13px; 
+            color: #ffffff; 
+            background: rgba(255,255,255,0.08);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: left; 
+            padding: 8px 16px; 
+            border-bottom: 1px solid #404040;
+        }
+
+        td {
+            font-size: 14px;
+            text-align: left; 
+            padding: 8px 16px; 
+            border-bottom: 1px solid #404040;
+            color: #e0e0e0;
+        }
+
+        tbody tr:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            cursor: help;
+        }
+
+        .form-group input {
+            width: 100%;
+        }
+
+        .tooltip {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            background: #404040;
+            color: #e0e0e0;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 16px;
+            font-size: 11px;
+            cursor: help;
+            margin-left: 6px;
+            font-weight: bold;
+        }
+
+        .tooltip:hover {
+            background: #555555;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            cursor: pointer;
+            accent-color: #727272;
+        }
+
+        .checkbox-group label {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .server-config {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+            border: 1px solid #404040;
+        }
+
+        .server-config.hidden {
+            display: none;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%);
+            border-radius: 12px;
+            padding: 32px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            border: 1px solid #404040;
+        }
+
+        .modal-content::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        .modal-content::-webkit-scrollbar-track {
+            background: #1e1e1e;
+            border-radius: 8px;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb {
+            background: #404040;
+            border-radius: 8px;
+            border: 2px solid #1e1e1e;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb:hover {
+            background: #555555;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #ffffff;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        .chart-date-range {
+            font-size: 14px;
+            color: #999;
+            margin-top: 8px;
+        }
+
+        .close-button {
+            background: transparent;
+            border: none;
+            color: #e0e0e0;
+            font-size: 32px;
+            cursor: pointer;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .close-button:hover {
+            color: #ffffff;
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+        }
+
+        .chart-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 32px auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        #pieChart {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .chart-legend {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .legend-color {
+            width: 18px;
+            height: 18px;
+            border-radius: 3px;
+            flex-shrink: 0;
+            margin-top: 2px;
+            border: 1px solid #404040;
+        }
+
+        .legend-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .legend-domain {
+            font-size: 13px;
+            color: #e0e0e0;
+            font-weight: 500;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .legend-stats {
+            font-size: 11px;
+            color: #999;
+            margin-top: 2px;
+        }
+
+        .table-container::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        .table-container::-webkit-scrollbar-track {
+            background: #1e1e1e;
+            border-radius: 8px;
+        }
+
+        .table-container::-webkit-scrollbar-thumb {
+            background: #404040;
+            border-radius: 8px;
+            border: 2px solid #1e1e1e;
+        }
+
+        .table-container::-webkit-scrollbar-thumb:hover {
+            background: #555555;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 16px;
+            }
+
+            .container {
+                padding: 12px;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            .controls-right {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Web Time Tracker Options</h1>
+        </div>
+
+        <div class="section">
+            <div class="info-header">
+                <h2>Actions</h2>
+            </div>
+             <div class="controls">
+                <div style="display: flex; gap: 10px">
+                    <button id="showPieChart">Show Pie Chart</button>
+                    <button id="showLineChart">Show Line Chart</button>
+                </div>
+                <div style="display: flex; gap: 10px">
+                    <button id="exportJson">Export JSON</button>
+                    <button id="reset" class="danger">Reset Data</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="info-header">
+                <h2>Gathered Data</h2>
+                <span class="entry-count" id="entryCount">0 entries</span>
+            </div>
+            
+            <div class="table-wrapper">
+                <table class="table-header">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Domain</th>
+                            <th>Duration</th>
+                        </tr>
+                    </thead>
+                </table>
+                <div class="table-container">
+                    <table>
+                        <tbody id="rows"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="info-header">
+                <h2>External Server Upload</h2>
+            </div>
+            <div class="checkbox-group" onclick="document.getElementById('useExternalServer').click(); event.preventDefault();">
+                <input type="checkbox" id="useExternalServer" onclick="event.stopPropagation();" />
+                <label for="useExternalServer">Enable External Server Upload</label>
+            </div>
+
+            <div class="server-config hidden" id="serverConfig">
+                <h3>Actions</h3>
+                <button id="upload">Upload Data</button>
+
+                <h3 style="margin-top: 30px;">Last Upload Date</h3>
+                <p class="info-text" id="lastUploadTime">—</p>
+
+                <h3 style="margin-top: 30px;">Server Configuration</h3>
+                <div class="form-group">
+                    <label for="serverUploadUrl">
+                        Server Upload URL
+                        <span class="tooltip" title="The URL endpoint where time tracking data will be uploaded">?</span>
+                    </label>
+                    <input type="text" id="serverUploadUrl" placeholder="https://example.com/api/web-time-tracker/data" />
+                </div>
+
+                <div class="form-group">
+                    <label for="serverUploadPassword">
+                        Server Upload Password
+                        <span class="tooltip" title="Password required to authenticate with the upload server">?</span>
+                    </label>
+                    <input type="password" id="serverUploadPassword" placeholder="Enter password" />
+                </div>
+
+                <div class="form-group">
+                    <label for="deviceName">
+                        Device Name
+                        <span class="tooltip" title="A unique name to identify this device in uploaded data">?</span>
+                    </label>
+                    <input type="text" id="deviceName" placeholder="My Laptop" />
+                </div>
+                <button id="saveSettings">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="chartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h2 class="modal-title">Top 10 Domains by Duration</h2>
+                    <div class="chart-date-range" id="chartDateRange"></div>
+                </div>
+                <button class="close-button" id="closeModal">&times;</button>
+            </div>
+            <div class="chart-container">
+                <canvas id="pieChart"></canvas>
+            </div>
+            <div class="chart-legend" id="chartLegend"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="lineChartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h2 class="modal-title">Hours Per Day</h2>
+                    <div class="chart-date-range" id="lineChartDateRange"></div>
+                </div>
+                <button class="close-button" id="closeLineChartModal">&times;</button>
+            </div>
+            <div class="chart-container" style="max-width: 100%;">
+                <canvas id="lineChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="options.js"></script>
+</body>
+</html>
