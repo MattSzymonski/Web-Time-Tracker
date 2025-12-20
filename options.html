@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,12 +10,12 @@
             box-sizing: border-box;
         }
 
-        body { 
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
-            margin: 0; 
-            min-width: 320px; 
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            min-width: 320px;
             background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%);
-            color: #e0e0e0; 
+            color: #e0e0e0;
             padding: 24px;
         }
 
@@ -24,18 +25,18 @@
             padding: 16px;
         }
 
-        .header { 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             margin-bottom: 16px;
             padding-bottom: 12px;
             border-bottom: 2px solid #404040;
         }
 
-        h1 { 
-            font-size: 28px; 
-            margin: 0; 
+        h1 {
+            font-size: 28px;
+            margin: 0;
             font-weight: 600;
             color: #ffffff;
             text-transform: uppercase;
@@ -66,7 +67,7 @@
         .controls {
             display: flex;
             gap: 12px;
-            background: rgba(255,255,255,0.05);
+            background: rgba(255, 255, 255, 0.05);
             padding: 20px;
             border-radius: 8px;
             justify-content: space-between;
@@ -89,7 +90,7 @@
             border: 1px solid #404040;
             border-radius: 6px;
             font-size: 14px;
-            background: rgba(255,255,255,0.03);
+            background: rgba(255, 255, 255, 0.03);
             color: #e0e0e0;
             transition: border-color 0.2s, box-shadow 0.2s;
         }
@@ -103,7 +104,7 @@
 
         button {
             padding: 10px 16px;
-            background: rgba(255,255,255,0.08);
+            background: rgba(255, 255, 255, 0.08);
             color: #ffffff;
             border: 1px solid #404040;
             border-radius: 6px;
@@ -114,7 +115,7 @@
         }
 
         button:hover {
-            background: rgba(255,255,255,0.12);
+            background: rgba(255, 255, 255, 0.12);
         }
 
         button:active {
@@ -138,7 +139,7 @@
         }
 
         .info-text {
-            color: #ffffff; 
+            color: #ffffff;
             font-size: 14px;
             margin: 8px 0;
         }
@@ -149,7 +150,7 @@
         }
 
         .table-wrapper {
-            background: rgba(255,255,255,0.03);
+            background: rgba(255, 255, 255, 0.03);
             border-radius: 8px;
             overflow: hidden;
         }
@@ -157,7 +158,7 @@
         .table-header {
             width: 100%;
             border-collapse: collapse;
-            background: rgba(255,255,255,0.03);
+            background: rgba(255, 255, 255, 0.03);
             border-radius: 8px 8px 0 0;
             margin: 0;
         }
@@ -175,28 +176,28 @@
             background: transparent;
         }
 
-        th { 
-            font-size: 13px; 
-            color: #ffffff; 
-            background: rgba(255,255,255,0.08);
+        th {
+            font-size: 13px;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            text-align: left; 
-            padding: 8px 16px; 
+            text-align: left;
+            padding: 8px 16px;
             border-bottom: 1px solid #404040;
         }
 
         td {
             font-size: 14px;
-            text-align: left; 
-            padding: 8px 16px; 
+            text-align: left;
+            padding: 8px 16px;
             border-bottom: 1px solid #404040;
             color: #e0e0e0;
         }
 
         tbody tr:hover {
-            background: rgba(255,255,255,0.05);
+            background: rgba(255, 255, 255, 0.05);
         }
 
         tbody tr:last-child td {
@@ -260,7 +261,7 @@
         .server-config {
             margin-top: 20px;
             padding: 20px;
-            background: rgba(255,255,255,0.03);
+            background: rgba(255, 255, 255, 0.03);
             border-radius: 8px;
             border: 1px solid #404040;
         }
@@ -355,7 +356,7 @@
 
         .close-button:hover {
             color: #ffffff;
-            background: rgba(255,255,255,0.1);
+            background: rgba(255, 255, 255, 0.1);
             border-radius: 4px;
         }
 
@@ -457,6 +458,7 @@
         }
     </style>
 </head>
+
 <body>
     <div class="container">
         <div class="header">
@@ -467,14 +469,16 @@
             <div class="info-header">
                 <h2>Actions</h2>
             </div>
-             <div class="controls">
+            <div class="controls">
                 <div style="display: flex; gap: 10px">
                     <button id="showPieChart">Show Pie Chart</button>
                     <button id="showLineChart">Show Line Chart</button>
                 </div>
                 <div style="display: flex; gap: 10px">
+                    <button id="importJson">Import JSON</button>
                     <button id="exportJson">Export JSON</button>
                     <button id="reset" class="danger">Reset Data</button>
+                    <input type="file" id="importJsonFile" accept=".json" style="display: none;" />
                 </div>
             </div>
         </div>
@@ -484,7 +488,7 @@
                 <h2>Gathered Data</h2>
                 <span class="entry-count" id="entryCount">0 entries</span>
             </div>
-            
+
             <div class="table-wrapper">
                 <table class="table-header">
                     <thead>
@@ -507,7 +511,8 @@
             <div class="info-header">
                 <h2>External Server Upload</h2>
             </div>
-            <div class="checkbox-group" onclick="document.getElementById('useExternalServer').click(); event.preventDefault();">
+            <div class="checkbox-group"
+                onclick="document.getElementById('useExternalServer').click(); event.preventDefault();">
                 <input type="checkbox" id="useExternalServer" onclick="event.stopPropagation();" />
                 <label for="useExternalServer">Enable External Server Upload</label>
             </div>
@@ -523,9 +528,11 @@
                 <div class="form-group">
                     <label for="serverUploadUrl">
                         Server Upload URL
-                        <span class="tooltip" title="The URL endpoint where time tracking data will be uploaded">?</span>
+                        <span class="tooltip"
+                            title="The URL endpoint where time tracking data will be uploaded">?</span>
                     </label>
-                    <input type="text" id="serverUploadUrl" placeholder="https://example.com/api/web-time-tracker/data" />
+                    <input type="text" id="serverUploadUrl"
+                        placeholder="https://example.com/api/web-time-tracker/data" />
                 </div>
 
                 <div class="form-group">
@@ -581,4 +588,5 @@
 
     <script type="module" src="options.js"></script>
 </body>
+
 </html>

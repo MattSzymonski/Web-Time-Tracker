@@ -33,8 +33,41 @@ Right-click the extension icon → Options (or click "Options" link in popup)
 #### Actions
 - **Show Pie Chart**: View top 10 domains by total time across all days
 - **Show Line Chart**: View daily usage patterns (hours per day)
+- **Import JSON**: Load tracking data from a JSON file (merges with existing data)
 - **Export JSON**: Download all tracking data as JSON file
 - **Reset Data**: Clear all stored tracking data
+
+## Import/Export JSON Format
+
+Both import and export use the same JSON format - an array of records:
+
+```json
+[
+  {
+    "date": "2025-08-27",
+    "domain": "github.com",
+    "seconds": 3600
+  },
+  {
+    "date": "2025-08-27",
+    "domain": "stackoverflow.com",
+    "seconds": 1800
+  },
+  {
+    "date": "2025-08-28",
+    "domain": "example.com",
+    "seconds": 900
+  }
+]
+```
+
+| Field     | Type   | Description                         |
+| --------- | ------ | ----------------------------------- |
+| `date`    | string | Date in `YYYY-MM-DD` format (UTC)   |
+| `domain`  | string | Website domain (e.g., `github.com`) |
+| `seconds` | number | Time spent in seconds               |
+
+**Import behavior**: When importing, data is **merged** with existing data. If a record for the same date and domain already exists, the seconds are added together.
 
 #### Gathered Data
 - View all tracked entries (date, domain, duration)
